@@ -51,7 +51,7 @@ function FilterButton({
                 clearFilters();
                 setIsOpen(false);
               }}
-              className="mb-2 w-full border-b border-gray-100 px-3 py-2 text-left text-xs font-medium text-red-600 transition-all duration-200 hover:bg-red-50 dark:border-gray-700 dark:hover:bg-red-500/10"
+              className="mb-2 w-full border-b border-gray-100 px-3 py-2 text-left text-xs font-medium text-red-700 transition-all duration-200 hover:bg-red-50 dark:border-gray-700 dark:hover:bg-red-500/10"
             >
               Clear all filters
             </button>
@@ -66,7 +66,7 @@ function FilterButton({
                   : ""
               }
             >
-              <div className="mb-1 px-1 text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+              <div className="mb-1 px-1 text-[11px] font-semibold uppercase tracking-wide text-gray-500">
                 {group.title}
               </div>
               {group.options.map((option) => (

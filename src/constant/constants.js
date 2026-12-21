@@ -3,7 +3,7 @@ export const variants = {
     error: "bg-red-100 text-red-700 border-red-200",
 }
 export const optionBaseClasses = "bg-white dark:bg-gray-800 px-3 py-2 text-gray-800 dark:text-gray-100 font-medium rounded-xl border border-gray-200 dark:border-gray-700 items-center flex justify-center text-sm sm:text-xs transition-all ease-in-out duration-200 active:scale-[0.98] h-9";
-export const baseClasses = "group border gap-1.5 text-nowrap px-3 py-2 h-9 rounded-xl font-medium text-sm sm:text-xs transition-all ease-in-out duration-200 flex items-center justify-center active:scale-[0.98]";
+export const baseClasses = "group border gap-1.5 text-nowrap px-3 py-2 h-9 rounded-xl font-medium text-sm sm:text-xs transition-all ease-out duration-200 flex items-center justify-center hover:-translate-y-px active:translate-y-0 active:scale-[0.98] disabled:hover:translate-y-0 disabled:active:scale-100";
 export const variantClasses = {
     default: "bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 shadow-sm shadow-gray-200/40 dark:shadow-none",
     primary: "bg-[#2563eb] text-white hover:bg-[#1d4ed8] border-[#2563eb] shadow-sm shadow-blue-200/60 dark:shadow-none",

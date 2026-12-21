@@ -36,7 +36,7 @@ const MemberCard = ({ user }) => {
           <div className="flex items-center text-xs text-slate-800">
             {email}
           </div>
-          <p className="text-xs text-slate-400 dark:text-slate-700 leading-tight text-[10px] uppercase">
+          <p className="text-xs text-slate-400 dark:text-slate-700 leading-tight text-[11px] uppercase">
             {team}
           </p>
         </div>

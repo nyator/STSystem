@@ -210,7 +210,7 @@ const OptionsPopover = ({
               <>
                 <div className="border-t border-gray-100 dark:border-gray-700 my-1" />
                 <button
-                  className="popover-item text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"
+                  className="popover-item text-red-700 hover:bg-red-50 dark:hover:bg-red-900/20"
                   onClick={() => {
                     setOpen(false);
                     onDelete();

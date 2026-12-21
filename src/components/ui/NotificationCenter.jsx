@@ -58,12 +58,12 @@ function NotificationCenter() {
                     </div>
                     <div className="max-h-80 overflow-y-auto p-2">
                         {notifications.length === 0 ? (
-                            <p className="py-6 text-center text-xs text-gray-400">No notifications yet</p>
+                            <p className="py-6 text-center text-xs text-gray-500">No notifications yet</p>
                         ) : notifications.slice(0, 8).map((notification) => (
                             <div key={notification.id} className="rounded-lg px-2 py-2 hover:bg-gray-50 dark:hover:bg-gray-700">
                                 <p className="text-xs font-semibold text-gray-700 dark:text-gray-200">{notification.title}</p>
                                 <p className="text-[11px] text-gray-500 dark:text-gray-400">{notification.message}</p>
-                                <p className="mt-1 text-[9px] text-gray-400">
+                                <p className="mt-1 text-[9px] text-gray-500">
                                     {notification.createdAt ? new Date(notification.createdAt).toUTCString().slice(5, -7) : ""}
                                 </p>
                             </div>

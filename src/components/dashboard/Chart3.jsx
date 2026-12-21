@@ -33,10 +33,6 @@ const Chart3 = () => {
         ];
     }, [stats]);
 
-    const tooltipFormatter = (value, name) => {
-        if (stats.total === 0) return ['0', name];
-        return [value, name];
-    };
 
     return (
         <div className="h-64 w-full px-3">

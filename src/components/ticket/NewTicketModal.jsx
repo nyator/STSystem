@@ -61,7 +61,7 @@ function NewTicketModal({
             <button
               type="button"
               onClick={onClose}
-              className="absolute top-4 left-5 rounded-md p-2 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:hover:bg-gray-800 dark:hover:text-white"
+              className="absolute top-4 left-5 rounded-md p-2 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:hover:bg-gray-800 dark:hover:text-white"
             >
               <IoChevronBackOutline size={20} />
             </button>
@@ -87,7 +87,7 @@ function NewTicketModal({
         {/* Footer */}
         <div className="mb-4 border-t border-gray-100 bg-gray-50 px-6 py-3 dark:border-gray-800 dark:bg-gray-950/50">
           {error && (
-            <div className="mb-4 flex items-center gap-2 rounded-lg bg-red-50 p-3 text-xs text-red-600 dark:bg-red-900/20">
+            <div className="mb-4 flex items-center gap-2 rounded-lg bg-red-50 p-3 text-xs text-red-700 dark:bg-red-900/20">
               <LuBadgeInfo className="shrink-0" />
               <p>Please check the fields for valid inputs.</p>
             </div>

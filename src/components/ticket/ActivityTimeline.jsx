@@ -17,7 +17,7 @@ const iconByType = {
 
 function ActivityTimeline({ activity = [], emptyText = "No activity yet" }) {
   if (!activity.length) {
-    return <p className="text-xs text-gray-400 p-2">{emptyText}</p>;
+    return <p className="text-xs text-gray-500 p-2">{emptyText}</p>;
   }
 
   // Define reversed list here so it't accessible for index checks
@@ -41,7 +41,7 @@ function ActivityTimeline({ activity = [], emptyText = "No activity yet" }) {
               />
             )}
 
-            <div className="relative z-10 mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-gray-300 bg-gray-50 text-gray-400 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-400">
+            <div className="relative z-10 mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-gray-300 bg-gray-50 text-gray-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-400">
               <Icon size={10} strokeWidth={2.5} />
             </div>
 
@@ -49,7 +49,7 @@ function ActivityTimeline({ activity = [], emptyText = "No activity yet" }) {
             <div className="min-w-0 flex-1 pt-0.5">
               <div className="leading-tight text-gray-600 dark:text-gray-400">
                 {event.actor ? (
-                  <div className="flex flex-col text-[10px]">
+                  <div className="flex flex-col text-[11px]">
                     <span className="font-medium text-gray-900 dark:text-gray-200">
                       {event.actor}
                     </span>{" "}
@@ -64,7 +64,7 @@ function ActivityTimeline({ activity = [], emptyText = "No activity yet" }) {
                 )}
               </div>
 
-              <p className="text-[10px] text-gray-400 dark:text-gray-500">
+              <p className="text-[11px] text-gray-500 dark:text-gray-500">
                 {event.timeAgo ||
                   (event.createdAt
                     ? new Date(event.createdAt).toLocaleDateString()

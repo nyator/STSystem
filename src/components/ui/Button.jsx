@@ -12,6 +12,7 @@ function MainButton({
   type,
   onClick,
   disabled,
+  ...rest
 }) {
   const classes = `${baseClasses} ${variantClasses[variant] || variantClasses.default}`;
   const disabledClass = `${baseClasses} ${variantClasses.disabled}`;
@@ -22,6 +23,7 @@ function MainButton({
       onClick={onClick}
       type={type}
       disabled={disabled}
+      {...rest}
     >
       {children}
     </button>

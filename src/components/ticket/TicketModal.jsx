@@ -55,7 +55,7 @@ function TicketModal({
             <span>{title}</span>
           </h2>
           {ticketId && (
-            <p className="mt-1 text-xs font-medium text-gray-400 dark:text-gray-500">
+            <p className="mt-1 text-xs font-medium text-gray-500 dark:text-gray-500">
               {ticketId}
             </p>
           )}
@@ -67,7 +67,7 @@ function TicketModal({
 
         <div className="relative flex justify-center gap-2 border-t border-gray-100 bg-gray-50 px-6 py-2 dark:border-gray-800 dark:bg-gray-950/50">
           {error && (
-            <div className="absolute -top-6 left-0 flex w-full items-center justify-center space-x-1.5 rounded-2xl px-2 text-[12px] text-red-600">
+            <div className="absolute -top-6 left-0 flex w-full items-center justify-center space-x-1.5 rounded-2xl px-2 text-[12px] text-red-700">
               <LuBadgeInfo />
               <p>enter valid inputs into fields</p>
             </div>

@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import Avatar from "../ui/Avatar";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import {
   LuCheck,
@@ -38,23 +39,17 @@ import {
   canUpdatePriority,
 } from "../../utils/AuthUtil";
 
+const SMALL_SCREEN_QUERY = "(max-width: 579px)";
+const subscribeSmallScreen = (callback) => {
+  const mediaQuery = window.matchMedia(SMALL_SCREEN_QUERY);
+  mediaQuery.addEventListener("change", callback);
+  return () => mediaQuery.removeEventListener("change", callback);
+};
+const getSmallScreen = () => window.matchMedia(SMALL_SCREEN_QUERY).matches;
+
 function useSmallScreenPortal(isOpen) {
-  const [shouldPortal, setShouldPortal] = useState(false);
-
-  useEffect(() => {
-    if (!isOpen || typeof window === "undefined") {
-      setShouldPortal(false);
-      return;
-    }
-
-    const mediaQuery = window.matchMedia("(max-width: 579px)"); // initial value was 1279px
-    const handleChange = () => setShouldPortal(mediaQuery.matches);
-
-    handleChange();
-    mediaQuery.addEventListener("change", handleChange);
-
-    return () => mediaQuery.removeEventListener("change", handleChange);
-  }, [isOpen]);
+  const isSmallScreen = useSyncExternalStore(subscribeSmallScreen, getSmallScreen, () => false);
+  const shouldPortal = isOpen && isSmallScreen;
 
   useEffect(() => {
     if (!shouldPortal) return;
@@ -210,7 +205,7 @@ function TicketDrawer({ ticketId, onClose }) {
       <aside className="fixed bottom-2 right-2 top-2 z-80 flex w-[min(92vw,24rem)] shrink-0 flex-col rounded-lg border border-gray-200 bg-white px-3 py-4 shadow-2xl shadow-gray-950/20 dark:border-gray-800 dark:bg-gray-900 xl:static xl:z-auto xl:h-[calc(100vh-5.5rem)] xl:w-88 xl:shadow-sm xl:shadow-gray-200/60 dark:xl:shadow-none">
         <div className="mb-3 flex items-start justify-between gap-3 border-b border-gray-100 pb-3 dark:border-gray-700">
           <div className="min-w-0">
-            <p className="mb-1 flex items-center gap-1 text-[10px] font-semibold uppercase text-gray-400">
+            <p className="mb-1 flex items-center gap-1 text-[11px] font-semibold uppercase text-gray-500">
               <LuTicketSlash size={13} />
               {ticket.id}
             </p>
@@ -221,7 +216,7 @@ function TicketDrawer({ ticketId, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md border border-gray-200 bg-white p-2 text-gray-400 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700"
+            className="rounded-md border border-gray-200 bg-white p-2 text-gray-500 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700"
             aria-label="Close ticket preview"
           >
             <LuPanelRightClose size={15} />
@@ -234,12 +229,12 @@ function TicketDrawer({ ticketId, onClose }) {
             <StatusBadge status={formatLabel(ticket.status).toLowerCase()} />
             {slaState !== "none" && (
               <span
-                className={`rounded-md px-2 py-1 text-[10px] font-semibold ${slaState === "overdue" ? "bg-red-50 text-red-600" : slaState === "due-soon" ? "bg-yellow-50 text-yellow-600" : "bg-green-50 text-green-600"}`}
+                className={`rounded-md px-2 py-1 text-[11px] font-semibold ${slaState === "overdue" ? "bg-red-50 text-red-700" : slaState === "due-soon" ? "bg-yellow-50 text-yellow-700" : "bg-green-50 text-green-700"}`}
               >
                 {formatLabel(slaState)}
               </span>
             )}
-            <span className="rounded-md bg-gray-50 px-2 py-1 text-[10px] font-semibold uppercase text-gray-500 dark:bg-gray-700 dark:text-gray-300">
+            <span className="rounded-md bg-gray-50 px-2 py-1 text-[11px] font-semibold uppercase text-gray-500 dark:bg-gray-700 dark:text-gray-300">
               {formatLabel(ticket.category || "general")}
             </span>
           </div>
@@ -297,7 +292,7 @@ function TicketDrawer({ ticketId, onClose }) {
                 </Button>
               )}
               {!hasActions && (
-                <p className="text-xs text-gray-400">
+                <p className="text-xs text-gray-500">
                   No actions available for your role.
                 </p>
               )}
@@ -314,7 +309,7 @@ function TicketDrawer({ ticketId, onClose }) {
                   />
                   <LuSearch
                     size={14}
-                    className="absolute left-2.5 top-2.5 text-gray-400"
+                    className="absolute left-2.5 top-2.5 text-gray-500"
                   />
                 </div>
 
@@ -332,16 +327,12 @@ function TicketDrawer({ ticketId, onClose }) {
                         }`}
                       >
                         <span className="flex min-w-0 items-center gap-2">
-                          <img
-                            src={member.avatar}
-                            className="h-7 w-7 rounded-full object-cover"
-                            alt=""
-                          />
+                          <Avatar member={member} className="h-7 w-7  " />
                           <span className="min-w-0">
                             <span className="block truncate text-xs font-semibold text-gray-800 dark:text-gray-100">
                               {member.firstName} {member.lastName}
                             </span>
-                            <span className="block truncate text-[10px] text-gray-400">
+                            <span className="block truncate text-[11px] text-gray-500">
                               {member.team || "No team"} ·{" "}
                               {member.ticketsAssigned || 0} assigned
                             </span>
@@ -361,7 +352,7 @@ function TicketDrawer({ ticketId, onClose }) {
                       </button>
                     ))
                   ) : (
-                    <p className="px-3 py-6 text-center text-xs text-gray-400">
+                    <p className="px-3 py-6 text-center text-xs text-gray-500">
                       No members found
                     </p>
                   )}
@@ -371,7 +362,7 @@ function TicketDrawer({ ticketId, onClose }) {
                   <button
                     type="button"
                     onClick={() => setShowAssigneePicker(false)}
-                    className="rounded-md px-2 py-1 text-xs font-medium text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600 dark:hover:bg-gray-800 dark:hover:text-gray-200"
+                    className="rounded-md px-2 py-1 text-xs font-medium text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-600 dark:hover:bg-gray-800 dark:hover:text-gray-200"
                   >
                     Cancel
                   </button>
@@ -399,7 +390,7 @@ function TicketDrawer({ ticketId, onClose }) {
                     type="button"
                     disabled={ticket.priority === priority || isSubmitting}
                     onClick={() => updatePriority(priority)}
-                    className="rounded-full border border-gray-200 px-2.5 py-1 text-[10px] font-semibold capitalize text-gray-600 transition-colors hover:bg-gray-50 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800 dark:disabled:bg-gray-800"
+                    className="rounded-full border border-gray-200 px-2.5 py-1 text-[11px] font-semibold capitalize text-gray-600 transition-colors hover:bg-gray-50 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800 dark:disabled:bg-gray-800"
                   >
                     {priority}
                   </button>
@@ -409,7 +400,7 @@ function TicketDrawer({ ticketId, onClose }) {
           </section>
 
           <section>
-            <p className="text-[10px] font-semibold uppercase text-gray-400">
+            <p className="text-[11px] font-semibold uppercase text-gray-500">
               Customer
             </p>
             <p className="text-xs font-semibold text-gray-700 dark:text-gray-200">
@@ -418,7 +409,7 @@ function TicketDrawer({ ticketId, onClose }) {
           </section>
 
           <section>
-            <p className="text-[10px] font-semibold uppercase text-gray-400">
+            <p className="text-[11px] font-semibold uppercase text-gray-500">
               Description
             </p>
             <p className="text-xs leading-relaxed text-gray-600 dark:text-gray-300">
@@ -427,7 +418,7 @@ function TicketDrawer({ ticketId, onClose }) {
           </section>
 
           <section>
-            <p className="text-[10px] font-semibold uppercase text-gray-400">
+            <p className="text-[11px] font-semibold uppercase text-gray-500">
               Comments
             </p>
 
@@ -462,7 +453,7 @@ function TicketDrawer({ ticketId, onClose }) {
           </section>
 
           <section>
-            <p className="text-[10px] font-semibold uppercase text-gray-400">
+            <p className="text-[11px] font-semibold uppercase text-gray-500">
               Activity
             </p>
             <ActivityTimeline activity={ticket.activity} />

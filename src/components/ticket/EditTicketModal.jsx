@@ -224,7 +224,7 @@ export default function EditTicketModal({ ticketId, onClose }) {
               <p className="font-semibold">Tags</p>
               <div className="mt-1 flex flex-wrap gap-1">
                 {ticket.tags.map((tag) => (
-                  <span key={tag} className="rounded-md bg-gray-100 px-2 py-1 text-[10px] font-medium text-gray-500 dark:bg-gray-700 dark:text-gray-300">
+                  <span key={tag} className="rounded-md bg-gray-100 px-2 py-1 text-[11px] font-medium text-gray-500 dark:bg-gray-700 dark:text-gray-300">
                     {tag}
                   </span>
                 ))}

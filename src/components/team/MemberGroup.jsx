@@ -1,3 +1,4 @@
+import Avatar from "../ui/Avatar";
 import { useMemo, useState } from "react";
 import {
   LuBriefcaseBusiness,
@@ -91,11 +92,7 @@ function MemberDrawer({ member, tickets = [], onClose }) {
       <aside className="fixed left-1/2 top-1/2 z-40 flex h-[calc(100vh-1rem)] w-[min(92vw,24rem)] -translate-x-1/2 -translate-y-1/2 shrink-0 flex-col rounded-lg border border-gray-200 bg-white px-3 py-4 shadow-2xl shadow-gray-950/20 dark:border-gray-800 dark:bg-gray-900 sm:bottom-2 sm:right-2 sm:left-auto sm:top-2 sm:h-auto sm:translate-x-0 sm:translate-y-0 xl:static xl:z-auto xl:h-[calc(100vh-5.5rem)] xl:w-88 xl:shadow-sm xl:shadow-gray-200/60 dark:xl:shadow-none">
         <div className="mb-3 flex items-start justify-between gap-3 border-b border-gray-100 pb-3 dark:border-gray-800">
           <div className="flex min-w-0 items-center gap-3">
-            <img
-              src={member.avatar}
-              alt={name}
-              className="h-10 w-10 rounded-lg object-cover"
-            />
+            <Avatar member={member} className="h-10 w-10 rounded-lg " />
             <div className="min-w-0">
               <h2 className="truncate text-sm font-bold text-gray-900 dark:text-white">
                 {name}
@@ -108,7 +105,7 @@ function MemberDrawer({ member, tickets = [], onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md border border-gray-200 bg-white p-2 text-gray-400 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700"
+            className="rounded-md border border-gray-200 bg-white p-2 text-gray-500 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700"
             aria-label="Close member details"
           >
             <LuPanelRightClose size={15} />
@@ -118,7 +115,7 @@ function MemberDrawer({ member, tickets = [], onClose }) {
         <div className="flex-1 space-y-4 overflow-y-auto pr-1">
           <section className="grid grid-cols-2 gap-2">
             <div className="rounded-lg border border-gray-200 bg-gray-50 p-3 dark:border-gray-800 dark:bg-gray-950/50">
-              <p className="text-[10px] font-semibold uppercase text-gray-400">
+              <p className="text-[11px] font-semibold uppercase text-gray-500">
                 Team
               </p>
               <p className="mt-1 text-xs font-semibold capitalize text-gray-800 dark:text-gray-100">
@@ -126,7 +123,7 @@ function MemberDrawer({ member, tickets = [], onClose }) {
               </p>
             </div>
             <div className="rounded-lg border border-gray-200 bg-gray-50 p-3 dark:border-gray-800 dark:bg-gray-950/50">
-              <p className="text-[10px] font-semibold uppercase text-gray-400">
+              <p className="text-[11px] font-semibold uppercase text-gray-500">
                 Workload
               </p>
               <p
@@ -138,11 +135,11 @@ function MemberDrawer({ member, tickets = [], onClose }) {
           </section>
 
           <section>
-            <p className="mb-2 text-[10px] font-semibold uppercase text-gray-400">
+            <p className="mb-2 text-[11px] font-semibold uppercase text-gray-500">
               Assigned Tickets
             </p>
             {assignedTickets.length === 0 ? (
-              <p className="rounded-lg border border-dashed border-gray-200 py-6 text-center text-xs text-gray-400 dark:border-gray-800">
+              <p className="rounded-lg border border-dashed border-gray-200 py-6 text-center text-xs text-gray-500 dark:border-gray-800">
                 No assigned tickets.
               </p>
             ) : (
@@ -154,7 +151,7 @@ function MemberDrawer({ member, tickets = [], onClose }) {
                   >
                     <div className="mb-2 flex items-center justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="text-[10px] font-semibold text-gray-400">
+                        <p className="text-[11px] font-semibold text-gray-500">
                           {ticket.id}
                         </p>
                         <p className="truncate text-xs font-semibold text-gray-800 dark:text-gray-100">
@@ -290,7 +287,7 @@ export default function MemberGroup({ toolbarAction }) {
             <div className="relative min-w-0 flex-1">
               <LuSearch
                 size={15}
-                className="absolute left-3 top-2.5 text-gray-400"
+                className="absolute left-3 top-2.5 text-gray-500"
               />
               <input
                 value={search}
@@ -351,11 +348,7 @@ export default function MemberGroup({ toolbarAction }) {
               id: member.id,
               name: (
                 <div className="flex items-center gap-2">
-                  <img
-                    src={member.avatar}
-                    alt={`${member.firstName}`}
-                    className="h-7 w-7 rounded-md object-cover"
-                  />
+                  <Avatar member={member} className="h-7 w-7 rounded-md " />
                   <span className="font-medium truncate text-gray-900 dark:text-white">
                     {member.firstName} {member.lastName}
                   </span>
@@ -368,7 +361,7 @@ export default function MemberGroup({ toolbarAction }) {
               workload: (
                 <div className="flex items-center gap-2">
                   <WorkloadBadge count={member.ticketsAssigned} />
-                  <span className="text-xs text-gray-400">
+                  <span className="text-xs text-gray-500">
                     {member.ticketsAssigned} tickets
                   </span>
                 </div>
@@ -387,7 +380,7 @@ export default function MemberGroup({ toolbarAction }) {
                       <LuTrash2 size={16} />
                     </button>
                   ) : (
-                    <span className="text-xs text-gray-400">
+                    <span className="text-xs text-gray-500">
                       {member.ticketsAssigned} active
                     </span>
                   )}

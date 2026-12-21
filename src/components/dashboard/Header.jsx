@@ -1,56 +1,54 @@
 import { ThemeToggle2 } from "../ui/ThemeToggles";
 import { useAuth } from "../../Hooks/useAuth";
-import { LuPanelLeftOpen } from "react-icons/lu";
-import { useSidebar } from "../../context/sidebarContext";
 
 function Header({ icon, title, description }) {
   const { user, isAuthenticated } = useAuth();
-  const { toggleSidebar } = useSidebar();
 
   return (
-    <div>
-      <div className="z-0 flex items-center justify-between">
-        <div className="flex min-w-0 items-center gap-3">
-          <div className="block min-w-0">
-            <div className="flex w-full items-end justify-start space-x-2">
-              <div className="w-fit rounded-md bg-blue-50 p-1.5 text-blue-600 ring-1 ring-blue-100 dark:bg-blue-500/10 dark:text-blue-300 dark:ring-blue-500/20">
-                {icon}
-              </div>
-              <h1 className="truncate text-xl font-semibold leading-tight text-gray-950 dark:text-white">
-                {title}
-              </h1>
-            </div>
-            <p className="hidden text-xs font-medium text-gray-500 dark:text-gray-400 sm:block">
-              {description}
-            </p>
-          </div>
+    <header className="flex items-center justify-between gap-3">
+      <div className="flex min-w-0 items-center gap-3">
+        <div
+          aria-hidden="true"
+          className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 ring-1 ring-blue-100 sm:flex dark:bg-blue-500/10 dark:text-blue-300 dark:ring-blue-500/20"
+        >
+          {icon}
         </div>
-
-        <div className="flex items-center gap-2">
-          <div className="flex gap-2">
-            <ThemeToggle2 />
-            {/* <NotificationCenter /> */}
-          </div>
-
-          {isAuthenticated && (
-            <div className="flex items-center gap-1 px-2 py-2 leading-tight">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full border border-gray-200 bg-white text-xs font-semibold text-gray-700 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200">
-                {user.name?.charAt(0).toUpperCase()}
-              </div>
-
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-xs font-semibold text-gray-700 dark:text-gray-200">
-                  {user.name}
-                </p>
-                <p className="text-[10px] font-medium uppercase text-gray-400 dark:text-gray-500">
-                  {user.role}
-                </p>
-              </div>
-            </div>
-          )}
+        <div className="min-w-0">
+          <h1 className="truncate text-lg font-semibold leading-tight tracking-tight text-gray-950 sm:text-xl dark:text-white">
+            {title}
+          </h1>
+          <p className="hidden truncate text-xs text-gray-600 sm:block dark:text-gray-400">
+            {description}
+          </p>
         </div>
       </div>
-    </div>
+
+      <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+        <ThemeToggle2 />
+
+        {isAuthenticated && (
+          <div className="flex items-center gap-2 py-1 pl-1 leading-tight">
+            <div
+              aria-hidden="true"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-950 text-xs font-semibold text-white dark:bg-white dark:text-gray-950"
+            >
+              {user.name?.charAt(0).toUpperCase()}
+            </div>
+            <div className="hidden min-w-0 sm:block">
+              <p className="truncate text-xs font-semibold text-gray-800 dark:text-gray-100">
+                {user.name}
+              </p>
+              <p className="text-[11px] font-medium capitalize text-gray-600 dark:text-gray-400">
+                {user.role}
+              </p>
+            </div>
+            <span className="sr-only sm:hidden">
+              Signed in as {user.name}, {user.role}
+            </span>
+          </div>
+        )}
+      </div>
+    </header>
   );
 }
 

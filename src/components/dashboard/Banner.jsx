@@ -112,7 +112,7 @@ function Banner() {
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
         {/* Left Side: Content */}
         <div className="">
-          <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-blue-700 ring-1 ring-blue-100 dark:bg-blue-500/10 dark:text-blue-300 dark:ring-blue-500/20">
+          <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-blue-700 ring-1 ring-blue-100 dark:bg-blue-500/10 dark:text-blue-300 dark:ring-blue-500/20">
             {/* <LuSparkles size={12} className="animate-pulse" /> */}
             <span>{bannerContent.eyebrow}</span>
           </div>

@@ -3,7 +3,10 @@ import {getLocalStorage, setLocalStorage} from '../Hooks/useLocalStorage'
 import { ThemeContext } from "./themeContextObject";
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => getLocalStorage("theme") || "light");
+  const [theme, setTheme] = useState(() =>
+    getLocalStorage("theme") ||
+    (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+  );
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);

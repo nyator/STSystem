@@ -1,3 +1,4 @@
+import Avatar from "../components/ui/Avatar";
 import { useEffect, useState } from "react";
 import {
   LuTicket,
@@ -399,11 +400,11 @@ function Ticket() {
                   slaState: (() => {
                     const slaState = getTicketSlaState(t);
                     const slaClasses = {
-                      overdue: "bg-red-50 text-red-600 ring-red-100",
+                      overdue: "bg-red-50 text-red-700 ring-red-100",
                       "due-soon":
                         "bg-yellow-50 text-yellow-700 ring-yellow-100",
-                      "on-track": "bg-green-50 text-green-600 ring-green-100",
-                      none: "bg-gray-50 text-gray-400 ring-gray-100",
+                      "on-track": "bg-green-50 text-green-700 ring-green-100",
+                      none: "bg-gray-50 text-gray-600 ring-gray-100 dark:bg-gray-800 dark:text-gray-300 dark:ring-gray-700",
                     };
 
                     return (
@@ -420,17 +421,13 @@ function Ticket() {
 
                   assignedTo: assignedMember ? (
                     <div className="flex items-center gap-1.5">
-                      <img
-                        src={assignedMember.avatar}
-                        className="w-5 h-5 rounded-full"
-                        alt=""
-                      />
+                      <Avatar member={assignedMember} className="w-5 h-5 " />
                       <span className="text-xs text-gray-700 dark:text-gray-300 truncate">
                         {assignedMember.firstName} {assignedMember.lastName}
                       </span>
                     </div>
                   ) : (
-                    <span className="text-xs text-gray-400">Unassigned</span>
+                    <span className="text-xs text-gray-500">Unassigned</span>
                   ),
                 };
               })}

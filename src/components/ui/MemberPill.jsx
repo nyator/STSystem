@@ -1,3 +1,4 @@
+import Avatar from "./Avatar";
 import { LuX } from "react-icons/lu";
 
 function MemberPill({ member, onRemove }) {
@@ -7,11 +8,7 @@ function MemberPill({ member, onRemove }) {
 
   return (
     <div className="flex w-fit items-center pl-1 pr-2 text-gray-700 dark:text-blue-300 text-xs font-medium">
-      <img
-        src={member.avatar}
-        alt={fullName}
-        className="w-5 h-5 rounded-full mr-1"
-      />
+      <Avatar member={member} className="w-5 h-5  mr-1" />
       {fullName}
       {onRemove && (
         <button

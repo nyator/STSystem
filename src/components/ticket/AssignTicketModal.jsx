@@ -1,3 +1,4 @@
+import Avatar from "../ui/Avatar";
 import { useForm } from 'react-hook-form'
 import { useEffect, useState } from 'react'
 import useMembers from '../../Hooks/Team/useMembers'
@@ -92,7 +93,7 @@ export default function AssignTicketModal({ ticketId, onClose, }) {
                     />
                   ))}
                 {!selectedMember && (
-                  <span className="text-xs text-gray-400">Select one team member</span>
+                  <span className="text-xs text-gray-500">Select one team member</span>
                 )}
               </div>
 
@@ -100,7 +101,7 @@ export default function AssignTicketModal({ ticketId, onClose, }) {
                 <button
                   type="button"
                   onClick={removeMember}
-                  className="px-2 py-1 rounded-full text-xs text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                  className="px-2 py-1 rounded-full text-xs text-gray-500 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                 >
                   Clear selection
                 </button>
@@ -120,10 +121,10 @@ export default function AssignTicketModal({ ticketId, onClose, }) {
         ${selectedMember === m.id ? 'bg-blue-50 dark:bg-blue-500/10' : 'hover:bg-gray-50 dark:hover:bg-gray-800'}`}
                   >
                     <div className="flex min-w-0 items-center gap-3">
-                      <img src={m.avatar} className="h-8 w-8 rounded-full object-cover" alt="" />
+                      <Avatar member={m} className="h-8 w-8  " />
                       <div className="flex min-w-0 flex-col">
                         <span className="truncate text-xs font-semibold text-gray-800 dark:text-gray-100">{m.firstName} {m.lastName}</span>
-                        <span className="truncate text-[10px] uppercase tracking-wide text-gray-400">{m.team || "No team"}</span>
+                        <span className="truncate text-[11px] uppercase tracking-wide text-gray-500">{m.team || "No team"}</span>
                       </div>
                     </div>
                     <div className="flex shrink-0 items-center gap-3">
@@ -131,7 +132,7 @@ export default function AssignTicketModal({ ticketId, onClose, }) {
                         (
                           <span className="text-xs text-gray-500 dark:text-gray-400">{m.ticketsAssigned} assigned</span>
                         ) : (
-                          <span className="text-xs text-gray-400">Unassigned</span>
+                          <span className="text-xs text-gray-500">Unassigned</span>
                         )}
                       <div className={`flex h-4 w-4 items-center justify-center rounded-full border transition-all
           ${selectedMember === m.id ? 'bg-blue-500 border-blue-500' : 'border-gray-300 dark:border-gray-600'}`}>
@@ -141,14 +142,14 @@ export default function AssignTicketModal({ ticketId, onClose, }) {
                   </button>
                 ))
               ) : (
-                <div className="flex flex-col items-center justify-center h-full text-gray-400 py-10">
+                <div className="flex flex-col items-center justify-center h-full text-gray-500 py-10">
                   <LuUser size={24} className="mb-2 opacity-20" />
                   <p className="text-xs">No team members found</p>
                 </div>
               )}
             </div>
 
-            <div className="inline-flex px-2 py-0.5  text-xs text-gray-400 mt-2 w-full justify-end">
+            <div className="inline-flex px-2 py-0.5  text-xs text-gray-500 mt-2 w-full justify-end">
               {selectedMember ? 1 : 0} of {totalMembers} selected
               {totalMembers === 1 ? " member" : " members"}
             </div>

@@ -22,7 +22,7 @@ function SearchInput({ register, formfields, ...props }) {
         {...props}
       />
       <LuSearch
-        className="absolute left-3 top-2.5 text-gray-400 dark:text-gray-400"
+        className="absolute left-3 top-2.5 text-gray-500 dark:text-gray-400"
         size={15}
       />
     </div>
@@ -96,7 +96,7 @@ function FormInput({
         <button
           type="button"
           onClick={() => setShowPassword((v) => !v)}
-          className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors duration-150 focus:outline-none"
+          className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-600 dark:hover:text-gray-200 transition-colors duration-150 focus:outline-none"
           tabIndex={-1}
           aria-label={showPassword ? "Hide password" : "Show password"}
         >

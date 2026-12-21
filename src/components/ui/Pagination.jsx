@@ -11,13 +11,13 @@ function Pagination({ currentPage, totalPages, totalItems, onPrev, onNext, itemL
                 <p className="text-gray-500 dark:text-gray-400">page {currentPage} of {totalPages}</p>
             </div>
             <div className='flex flex-row space-x-1'>
-                <Button onClick={onPrev} disabled={currentPage === 1}>
-                    <LuChevronLeft className='text-lg' />
+                <Button onClick={onPrev} disabled={currentPage === 1} aria-label="Previous page">
+                    <LuChevronLeft className='text-lg' aria-hidden="true" />
                     {/* <span className='hidden md:inline pr-2'>Back</span> */}
                 </Button>
-                <Button onClick={onNext} disabled={currentPage === totalPages}>
+                <Button onClick={onNext} disabled={currentPage === totalPages} aria-label="Next page">
                     {/* <span className='hidden md:inline pl-2'>Next</span> */}
-                    <LuChevronRight className='text-lg ' />
+                    <LuChevronRight className='text-lg' aria-hidden="true" />
                 </Button>
             </div>
         </div>

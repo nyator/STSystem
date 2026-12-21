@@ -43,14 +43,14 @@ const Cards = () => {
         user?.role === ROLES.CLIENT ? "Resolved Requests" : "Resolved Tickets",
       value: resolvedCount,
       colors:
-        "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-300",
+        "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300",
     },
     {
       id: 7,
       label: "SLA Risk",
       value: slaRiskCount,
       colors:
-        "bg-orange-50 text-orange-600 dark:bg-orange-500/10 dark:text-orange-300",
+        "bg-orange-50 text-orange-700 dark:bg-orange-500/10 dark:text-orange-300",
     },
     // {
     //     id: 8, label: "Avg Resolution",
@@ -87,7 +87,7 @@ const Cards = () => {
       label: "In Progress",
       value: inProgressCount,
       colors:
-        "bg-amber-50 text-amber-600 dark:bg-amber-500/10 dark:text-amber-300",
+        "bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300",
     },
     ...sharedCards,
   ];

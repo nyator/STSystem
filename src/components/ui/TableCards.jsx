@@ -40,7 +40,7 @@ function TableCards({ columns, data, height, onRowClick, getCellValue }) {
                 {primaryCol && (
                   <div className="flex min-w-0 items-end justify-between gap-2 border-b border-gray-100 pb-2 dark:border-gray-800">
                     <div className="min-w-0">
-                      <p className="text-[10px] font-semibold uppercase text-gray-400">
+                      <p className="text-[11px] font-semibold uppercase text-gray-500">
                         {primaryCol.title || primaryCol.key}
                       </p>
                       <div className="min-w-0 text-xs font-medium text-gray-900 dark:text-white">
@@ -69,7 +69,7 @@ function TableCards({ columns, data, height, onRowClick, getCellValue }) {
                 <div className="flex flex-wrap gap-x-6 gap-y-1.5">
                   {detailCols.map((col) => (
                     <div key={col.key} className="min-w-0">
-                      <p className="text-[10px] font-semibold uppercase text-gray-400">
+                      <p className="text-[11px] font-semibold uppercase text-gray-500">
                         {col.title || col.key}
                       </p>
                       <div className="w-fit min-w-0 text-xs text-gray-700 dark:text-gray-300">

@@ -25,7 +25,7 @@ const Chart2 = () => {
         <div className="flex h-64 w-full flex-col p-3">
             <div className="mb-2 flex items-center justify-around gap-2 text-sm">
                 <h3 className="text-sm font-semibold text-gray-700 dark:text-white">Priority Mix</h3>
-                <span className="rounded-full bg-red-50 px-2 py-1 text-xs font-semibold text-red-600 dark:bg-red-500/10 dark:text-red-300">
+                <span className="rounded-full bg-red-50 px-2 py-1 text-xs font-semibold text-red-700 dark:bg-red-500/10 dark:text-red-300">
                     {highPriorityCount} High
                 </span>
             </div>
@@ -68,7 +68,7 @@ const Chart2 = () => {
                     <div key={priority.name} className="flex w-fit min-w-0 items-center gap-1.5">
                         <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: priority.color }} />
                         <span className="truncate">{priority.name}</span>
-                        {/* <span className="ml-auto text-gray-400">{totalTickets === 0 ? 0 : priority.value}</span> */}
+                        {/* <span className="ml-auto text-gray-500">{totalTickets === 0 ? 0 : priority.value}</span> */}
                     </div>
                 ))}
             </div>

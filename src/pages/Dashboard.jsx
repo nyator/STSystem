@@ -136,7 +136,7 @@ function Dashboard() {
                             <p className="truncate text-xs font-medium text-gray-700 dark:text-gray-200">
                               {t.customerName || t.company || "Customer"}
                             </p>
-                            <p className="truncate text-[11px] text-gray-400">
+                            <p className="truncate text-[11px] text-gray-500">
                               {t.customerEmail || "No email"}
                             </p>
                           </div>
@@ -150,7 +150,7 @@ function Dashboard() {
                         createdAt: (
                           <span className="text-xs font-medium text-gray-500 dark:text-gray-400">
                             {t.createdAt
-                              ? new Date(t.createdAt).toDateString()
+                              ? new Date(t.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
                               : "-"}
                           </span>
                         ),
