@@ -1,9 +1,13 @@
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 import useTickets from '../../Hooks/Tickets/useTickets';
-import { useMemo } from 'react';
+import { useContext, useMemo } from 'react';
+import { ThemeContext } from '../../context/themeContextObject';
 
 const Chart = () => {
   const { data: tickets = [] } = useTickets();
+  const { theme } = useContext(ThemeContext);
+  const dark = theme === 'dark';
+  const axisColor = dark ? '#9ca3af' : '#64748b';
 
   const chartData = useMemo(() => {
 
@@ -15,46 +19,48 @@ const Chart = () => {
     const totalCount = tickets.length;
     
     return [
-      { name: "All Opened", value: openCount, color: "#fb2c36" },
-      { name: "In-Progress", value: inProgressCount, color: "#f0b100" },
-      { name: "Resolved", value: resolvedCount, color: "#10b981" },
-      { name: "Closed", value: closedCount, color: "#c7c7c7 " },
-      { name: "Reopened", value: reopenCount, color: "#ff6900" },
-      { name: "Total", value: totalCount, color: "#2b7fff" },
+      { name: "Open", value: openCount, color: "#e11d48" },
+      { name: "Progress", value: inProgressCount, color: "#d97706" },
+      { name: "Resolved", value: resolvedCount, color: "#059669" },
+      { name: "Closed", value: closedCount, color: "#64748b" },
+      { name: "Reopened", value: reopenCount, color: "#ea580c" },
+      { name: "Total", value: totalCount, color: "#2563eb" },
     ]
   }, [tickets]);
 
   return (
-    <div style={{ width: '100%', height: '220px', padding: '10px' }}>
-      <ResponsiveContainer width={350} height={250}>
+    <div className="h-64 w-full p-3">
+      <ResponsiveContainer width="90%" height="100%">
         <BarChart
           data={chartData}
           margin={{ top: 20, right: 10, left: -20, bottom: 0 }}
           barGap={4}
         >
           {/* Soft horizontal lines only */}
-          <CartesianGrid vertical={false} stroke="#e2e8f0" strokeDasharray="3 3" />
+          <CartesianGrid vertical={false} stroke={dark ? '#1f2937' : '#e5e7eb'} strokeDasharray="3 3" />
 
           <XAxis
             dataKey="name"
             axisLine={false}
             tickLine={false}
-            tick={{ fill: "#94a3b8", fontSize: 12, fontWeight: 500 }}
+            tick={{ fill: axisColor, fontSize: 12, fontWeight: 500 }}
             dy={5}
           />
 
           <YAxis
             axisLine={false}
             tickLine={false}
-            tick={{ fill: "#94a3b8", fontSize: 12 }}
+            tick={{ fill: axisColor, fontSize: 12 }}
             domain={[0, 'auto']}
           />
 
           <Tooltip
             cursor={{ fill: 'transparent' }}
             contentStyle={{
-              borderRadius: '12px',
-              border: 'none',
+              borderRadius: '8px',
+              border: `1px solid ${dark ? '#374151' : '#e5e7eb'}`,
+              background: dark ? '#111827' : '#fff',
+              color: dark ? '#f3f4f6' : '#111827',
               boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)',
               padding: '10px'
             }}
@@ -62,9 +68,9 @@ const Chart = () => {
 
           <Bar
             dataKey="value"
-            radius={[10, 10, 10, 10]}
-            barSize={40}
-            background={{ fill: "#e2e8f0", radius: 10 }}
+            radius={[6, 6, 0, 0]}
+            barSize={34}
+            background={{ fill: dark ? '#1a2230' : '#f1f5f9', radius: 6 }}
           >
             {/* Assigning unique colors to each bar */}
             {chartData.map((entry, index) => (

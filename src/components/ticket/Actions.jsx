@@ -27,7 +27,9 @@ import {
   canMarkResolved,
   canReopenTicket,
   canStartWork,
+  canUpdatePriority,
 } from "../../utils/AuthUtil.js";
+import { addNotification } from "../../utils/NotificationUtil.js";
 
 const EditAction = ({ setOpenModal }) => (
   <button
@@ -51,6 +53,7 @@ const OptionsPopover = ({
   onCloseTicket,
   onReopenTicket,
   onAddComment,
+  onChangePriority,
   rowIndex,
   dataLength,
 }) => {
@@ -65,6 +68,7 @@ const OptionsPopover = ({
   const allowReopenTicket = canReopenTicket(user, ticket);
   const allowDelete = canDeleteTicket(user, ticket);
   const allowAddComment = canAddComment(user, ticket);
+  const allowUpdatePriority = canUpdatePriority(user, ticket);
   const hasActions =
     canAssign ||
     allowStartWork ||
@@ -72,6 +76,7 @@ const OptionsPopover = ({
     allowCloseTicket ||
     allowReopenTicket ||
     allowAddComment ||
+    allowUpdatePriority ||
     allowDelete;
 
   useEffect(() => {
@@ -177,6 +182,26 @@ const OptionsPopover = ({
               </button>
             )}
 
+            {allowUpdatePriority && (
+              <>
+                <div className="border-t border-gray-100 dark:border-gray-700 my-1" />
+                {["high", "medium", "low"]
+                  .filter((priority) => priority !== ticket?.priority)
+                  .map((priority) => (
+                    <button
+                      key={priority}
+                      className="popover-item capitalize"
+                      onClick={() => {
+                        setOpen(false);
+                        onChangePriority(priority);
+                      }}
+                    >
+                      <LuRefreshCcwDot size={14} /> Set {priority} priority
+                    </button>
+                  ))}
+              </>
+            )}
+
             {!hasActions && (
               <p className="text-gray-300 text-center">no actions</p>
             )}
@@ -185,7 +210,7 @@ const OptionsPopover = ({
               <>
                 <div className="border-t border-gray-100 dark:border-gray-700 my-1" />
                 <button
-                  className="popover-item text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"
+                  className="popover-item text-red-700 hover:bg-red-50 dark:hover:bg-red-900/20"
                   onClick={() => {
                     setOpen(false);
                     onDelete();
@@ -214,7 +239,26 @@ export default function Actions({ ticketId, rowIndex, dataLength }) {
 
   const updateTicketStatus = (status) => {
     if (!ticket || ticket.status === status) return;
-    updateTicket({ ticketId, status });
+    updateTicket({ ticketId, status, actor: user });
+    addNotification({
+      title: "Ticket status changed",
+      message: `${ticket.id} moved to ${status.replace(/-/g, " ")}`,
+      ticketId,
+      targetUserId: ticket.createdBy,
+      type: "status",
+    });
+  };
+
+  const updateTicketPriority = (priority) => {
+    if (!ticket || ticket.priority === priority) return;
+    updateTicket({ ticketId, priority, actor: user });
+    addNotification({
+      title: "Ticket priority changed",
+      message: `${ticket.id} priority changed to ${priority}`,
+      ticketId,
+      targetUserId: ticket.assignedTo || ticket.createdBy,
+      type: "priority",
+    });
   };
 
   useEffect(() => {
@@ -227,8 +271,8 @@ export default function Actions({ ticketId, rowIndex, dataLength }) {
 
   return (
     <>
-      <div className="flex gap-2">
-        <EditAction setOpenModal={setOpenEdit} />
+      <div className="flex gap-2 justify-center">
+        {/* <EditAction setOpenModal={setOpenEdit} /> */}
         <OptionsPopover
           user={user}
           ticket={ticket}
@@ -239,6 +283,7 @@ export default function Actions({ ticketId, rowIndex, dataLength }) {
           onCloseTicket={() => updateTicketStatus("closed")}
           onReopenTicket={() => updateTicketStatus("reopened")}
           onAddComment={() => setOpenAddComment(true)}
+          onChangePriority={updateTicketPriority}
           rowIndex={rowIndex}
           dataLength={dataLength}
         />

@@ -1,63 +1,89 @@
+import { useState } from "react"
+import { useNavigate } from "react-router-dom"
+import toast from "react-hot-toast"
+import { LuLogOut, LuSettings } from "react-icons/lu"
 import Header from "../components/dashboard/Header"
-import { LuSettings, LuUserRound } from "react-icons/lu"
 import ThemeToggle from "../components/ui/ThemeToggles"
+import LogoutConfirmModal from "../components/ui/logoutConfirmModal"
 import { useAuth } from "../Hooks/useAuth"
-import { getUsers } from "../utils/AuthUtil"
+
+function Section({ title, description, children }) {
+    return (
+        <section className="grid gap-4 border-b border-gray-100 py-6 first:pt-0 last:border-0 last:pb-0 md:grid-cols-[14rem_1fr] dark:border-gray-800">
+            <div>
+                <h2 className="text-sm font-semibold text-gray-950 dark:text-white">{title}</h2>
+                <p className="mt-1 text-xs text-gray-600 dark:text-gray-400">{description}</p>
+            </div>
+            <div>{children}</div>
+        </section>
+    )
+}
 
 function Settings() {
-    const { user } = useAuth()
-    const loginUsers = getUsers()
+    const { user, logout } = useAuth()
+    const navigate = useNavigate()
+    const [confirmOpen, setConfirmOpen] = useState(false)
+
+    const handleLogout = () => {
+        setConfirmOpen(false)
+        toast.success("Signed out")
+        logout()
+        navigate("/login", { replace: true })
+    }
 
     return (
         <div>
-            <div className='sticky top-0 z-10 bg-white dark:bg-gray-800 p-4 w-full'>
+            <div className="sticky top-0 z-10 w-full border-b border-gray-200 bg-white/95 p-4 backdrop-blur dark:border-gray-800 dark:bg-[#0f141b]/95">
                 <Header
-                    icon={<LuSettings size={20} className="inline" />}
-                    title="Setting"
-                    description="Team members and project assigned to them"
+                    icon={<LuSettings size={16} />}
+                    title="Settings"
+                    description="Your account and how the app looks."
                 />
             </div>
 
-            <div>
-                <div className='flex flex-col items-start bg-white dark:bg-gray-800 p-4 w-[calc(100%-1rem)] lg:min-h-[calc(100vh-6rem)] m-2 rounded-2xl'>
-                    <div className="w-full space-y-5">
-                        <div>
-                            <p className=" text-gray-400 dark:text-gray-500 text-md mb-3">Signed in</p>
-                            <div className="flex items-center gap-2 p-3 rounded-lg border border-gray-100 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-900/30 w-fit">
-                                <div className="rounded-lg bg-blue-50 dark:bg-blue-900 p-2 text-blue-500">
-                                    <LuUserRound size={16} />
-                                </div>
-                                <div>
-                                    <p className="text-xs font-semibold dark:text-white">{user.name}</p>
-                                    <p className="text-[11px] text-gray-400 capitalize">{user.email} - {user.role}</p>
-                                </div>
-                            </div>
+            <div className="m-2 rounded-xl border border-gray-200 bg-white p-5 sm:p-6 dark:border-gray-800 dark:bg-gray-900">
+                <Section title="Account" description="The account you're signed in with.">
+                    <div className="flex items-center gap-3">
+                        <div aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gray-950 text-sm font-semibold text-white dark:bg-white dark:text-gray-950">
+                            {user.name?.charAt(0).toUpperCase()}
                         </div>
-
-                        <p className=" text-gray-400 dark:text-gray-500 text-md mb-3">Appearance</p>
-                        <div>
-                            <div className="flex items-center gap-2">
-                                <span className="text-xs font-medium text-nowrap">Light / Dark Mode</span>
-                                <ThemeToggle />
-                            </div>
-                        </div>
-
-                        {/* <div>
-                            <p className=" text-gray-400 dark:text-gray-500 text-md mb-3">Local demo users</p>
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
-                                {loginUsers.map((demoUser) => (
-                                    <div key={demoUser.id} className="rounded-lg border border-gray-100 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-900/30 p-3">
-                                        <p className="text-xs font-semibold dark:text-white">{demoUser.name}</p>
-                                        <p className="text-[11px] text-gray-400 capitalize">{demoUser.role}</p>
-                                        <p className="text-[11px] text-gray-500 dark:text-gray-300 mt-2">{demoUser.email}</p>
-                                        <p className="text-[11px] text-gray-500 dark:text-gray-300">{demoUser.password}</p>
-                                    </div>
-                                ))}
-                            </div>
-                        </div> */}
+                        <dl className="min-w-0">
+                            <dt className="sr-only">Name</dt>
+                            <dd className="truncate text-sm font-semibold text-gray-950 dark:text-white">{user.name}</dd>
+                            <dt className="sr-only">Email and role</dt>
+                            <dd className="truncate text-xs text-gray-600 dark:text-gray-400">
+                                {user.email} · <span className="capitalize">{user.role}</span>
+                            </dd>
+                        </dl>
                     </div>
-                </div>
+                </Section>
+
+                <Section title="Appearance" description="Saved on this device.">
+                    <div className="flex items-center gap-3">
+                        <ThemeToggle />
+                        <span className="text-sm text-gray-800 dark:text-gray-200">Dark mode</span>
+                    </div>
+                </Section>
+
+                <Section title="Session" description="Sign out of STSystem on this device.">
+                    <button
+                        type="button"
+                        onClick={() => setConfirmOpen(true)}
+                        className="btn-lift inline-flex h-10 items-center gap-2 rounded-xl border border-red-200 bg-white px-4 text-sm font-medium text-red-700 hover:border-red-300 hover:bg-red-50 dark:border-red-500/30 dark:bg-transparent dark:text-red-300 dark:hover:bg-red-500/10"
+                    >
+                        <LuLogOut size={16} aria-hidden="true" />
+                        Sign out
+                    </button>
+                </Section>
             </div>
+
+            {confirmOpen && (
+                <LogoutConfirmModal
+                    isOpen={confirmOpen}
+                    onCancel={() => setConfirmOpen(false)}
+                    submit={handleLogout}
+                />
+            )}
         </div>
     )
 }

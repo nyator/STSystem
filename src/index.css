@@ -1,22 +1,64 @@
-@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
 @import "tailwindcss";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 
 * {
-  font-family: 'Google Sans', sans-serif;
+  font-family: inherit;
+}
+
+html {
+  font-family: 'Google Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 body {
-  background-color: #f3f4f6;
-  color: #333333;
-  font-size: small;
+  background-color: #f6f7f9;
+  color: #111827;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+::selection {
+  background-color: #bfdbfe;
+  color: #0b1220;
+}
+
+/* One visible focus ring for every interactive element, keyboard only. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+[data-theme="dark"] :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline-color: #60a5fa;
+}
+
+/* Inputs draw their own ring; keep the outline off to avoid a double ring. */
+:where(input, textarea, select):focus-visible {
+  outline: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
 }
 
 [data-theme="dark"] body {
-  background-color: #1a1a1a;
-  color: #e5e5e5;
+  background-color: #0f141b;
+  color: #e5e7eb;
 }
 
 /* .eg {
@@ -48,20 +90,44 @@ body {
   --breakpoint-2xl: 100rem; */
   --breakpoint-xs: 30rem;
   --breakpoint-xl: 1037px;
+
+  /* Slightly larger small text: 12px was hard to read in dense tables. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.45;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 
 @layer components {
+  /* Nav rows and primary buttons share one motion: a short lift that settles. */
+  .nav-item {
+    @apply transition-colors duration-200 ease-out;
+  }
+
+  .btn-lift {
+    @apply transition-[transform,background-color,border-color,color,box-shadow] duration-200 ease-(--ease-out-soft) hover:-translate-y-px active:translate-y-0 active:scale-[0.98];
+  }
+
+  .app-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #d1d5db transparent;
+  }
+
+  [data-theme="dark"] .app-scroll {
+    scrollbar-color: #374151 transparent;
+  }
+
   .popover-item {
-    @apply flex rounded-md py-1.5 px-2 text-center gap-1 text-xs hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed;
+    @apply flex rounded-md py-2 px-2.5 text-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed;
   }
 
   .card-item {
-    @apply flex rounded-md py-1.5 px-2 items-center gap-1 text-xs hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200 cursor-pointer;
+    @apply flex rounded-md py-1.5 px-2 items-center gap-1 text-xs font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200 cursor-pointer;
   }
 
   .card {
-    @apply flex flex-col rounded-md bg-white dark:bg-gray-800 p-4 gap-2 shadow shadow-gray-100;
+    @apply flex flex-col rounded-lg border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900 p-4 gap-2 shadow-sm shadow-gray-200/50 dark:shadow-none;
   }
 }
 
@@ -125,4 +191,61 @@ body {
 
 .toggle-input:checked+.slider::before {
   transform: translateX(12px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Login: a ticket stepping through the real workflow, one stage after another. */
+.lifecycle-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.lifecycle-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #60a5fa;
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: lifecycle-fill 0.7s var(--ease-out-soft) forwards;
+  animation-delay: calc(0.5s + var(--i) * 0.55s);
+}
+
+.lifecycle li:last-child .lifecycle-bar::after {
+  background: #34d399;
+}
+
+.lifecycle-label {
+  animation: lifecycle-label 0.5s ease-out forwards;
+  animation-delay: calc(0.75s + var(--i) * 0.55s);
+}
+
+@keyframes lifecycle-fill {
+  to { transform: scaleX(1); }
+}
+
+@keyframes lifecycle-label {
+  to { color: #fff; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lifecycle-bar::after { animation: none; transform: scaleX(1); }
+  .lifecycle-label { animation: none; color: #fff; }
+}
+
+/* Dark mode: secondary text set as gray-500 without a dark variant is too dim on
+   dark surfaces. Lift it to gray-400 (about 7:1 on the card background). */
+[data-theme="dark"] .text-gray-500 {
+  color: var(--color-gray-400);
 }

@@ -1,7 +1,5 @@
-import { useState } from "react";
 import Pagination from "./Pagination";
-import EditTicketModal from "../ticket/EditTicketModal";
-import TicketDrawer from "../ticket/TicketDrawer";
+import TableCards from "./TableCards";
 
 function Table({
   columns,
@@ -14,53 +12,50 @@ function Table({
   onNext,
   itemLabel,
   height,
+  onRowClick,
 }) {
   const cols =
     columns && columns.length
       ? columns
       : data.length
-      ? Object.keys(data[0]).map((key) => ({ key, title: key }))
-      : [];
+        ? Object.keys(data[0]).map((key) => ({ key, title: key }))
+        : [];
+  const getCellValue = (col, row, idx) =>
+    col.render ? col.render(row, idx, data.length) : (row[col.key] ?? "");
 
-  const [selectedRowId, setSelectedRowId] = useState(null);
-
+  // FIXED: Adjusted z-index strategies for proper overlapping hierarchy
   const stickyHeaderClass =
-    "sticky left-0 z-0 bg-gray-50 dark:bg-gray-700 rounded-tl-xl";
+    "sticky left-0 z-30 bg-gray-50 dark:bg-gray-800 rounded-tl-lg text-nowrap transition-all duration-100 ease-in";
   const stickyClass =
-    "sticky left-0 z-0 bg-white dark:bg-gray-800 group-hover:bg-gray-50 dark:group-hover:bg-gray-700 text-nowrap transition-all duration-100 ease-in";
+    "sticky left-0 z-10 bg-white dark:bg-gray-900 group-hover:bg-gray-50 dark:group-hover:bg-gray-800 text-nowrap transition-all duration-100 ease-in";
   const stickyEndHeaderClass =
-    "sticky right-0 z-0 bg-gray-50 dark:bg-gray-700 rounded-tr-xl";
+    "sticky right-0 z-30 bg-gray-50 dark:bg-gray-800 rounded-tr-lg";
   const stickyEndClass =
-    "sticky right-0 bg-white dark:bg-gray-800 group-hover:bg-gray-50 dark:group-hover:bg-gray-700 text-nowrap transition-all duration-100 ease-in";
+    "sticky right-0 z-10 bg-white dark:bg-gray-900 group-hover:bg-gray-50 dark:group-hover:bg-gray-800 text-nowrap transition-all duration-100 ease-in";
 
   return (
     <>
-      {/* Shared edit modal — driven by selectedRowId */}
-      {/* <EditTicketModal
-          ticketId={selectedRowId}
-          onClose={() => setSelectedRowId(null)}
-      /> */}
-
-      {/* <TicketDrawer /> */}
-
-      <div className="flex-col flex items-center w-full">
+      <div className="flex-col flex items-start w-full">
         {title && (
-          <h1 className="font-black text-2xl dark:text-white mb-3">{title}</h1>
+          <h1 className="pl-2 text-xl font-semibold text-gray-950 dark:text-white sm:text-lg sm:font-medium">
+            {title}
+          </h1>
         )}
 
-        <div className="flex flex-col rounded-xl border border-gray-200 dark:border-gray-700 items-center w-full max-h-screen overflow-auto">
+        <div className="flex w-full max-h-screen flex-col items-center overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm shadow-gray-200/50 dark:border-gray-800 dark:bg-gray-900 dark:shadow-none">
           <div
-            className={`w-full relative overflow-x-auto rounded-t-xl ${
+            className={`hidden w-full relative overflow-x-auto md:block ${
               height === "sm" ? "" : "h-[calc(100vh-237px)]"
             }`}
           >
-            <table className="w-full">
-              <thead className="border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-700 text-xs font-medium text-nowrap sticky top-0">
+            <table className="w-full border-collapse">
+              {/* FIXED: Changed z-0 to z-20 so the top-sticky row clears the scrolling body content */}
+              <thead className="border-b z-20 border-gray-200 bg-gray-50 text-xs font-semibold uppercase tracking-wide text-gray-500 text-nowrap sticky top-0 dark:border-gray-800 dark:bg-gray-800 dark:text-gray-400 sm:text-[11px]">
                 <tr className="w-full">
                   {cols.map((col, index) => (
                     <th
                       key={col.key}
-                      className={`text-left py-3 px-2 dark:text-gray-200 ${
+                      className={`text-left px-4 py-3.5 sm:px-3 sm:py-3 ${
                         index === 0 ? stickyHeaderClass : ""
                       } ${index === cols.length - 1 ? stickyEndHeaderClass : ""}`}
                     >
@@ -72,7 +67,10 @@ function Table({
               <tbody>
                 {data.length === 0 ? (
                   <tr>
-                    <td colSpan={cols.length} className="p-3 text-center dark:text-gray-400">
+                    <td
+                      colSpan={cols.length}
+                      className="p-3 text-center dark:text-gray-400"
+                    >
                       No data
                     </td>
                   </tr>
@@ -80,15 +78,15 @@ function Table({
                   data.map((row, idx) => (
                     <tr
                       key={idx}
-                      onClick={() => setSelectedRowId(row.id)}
-                      className={`group border-gray-200 dark:border-gray-700 text-nowrap hover:bg-gray-50 dark:hover:bg-gray-700 cursor-default transition-all duration-100 ease-in ${
-                        idx === data.length - 1 ? "border-b" : "border-b-0"
+                      onClick={() => onRowClick?.(row.id)}
+                      className={`group border-gray-100 dark:border-gray-800 text-nowrap hover:bg-gray-50 dark:hover:bg-gray-800 cursor-default transition-all duration-100 ease-in ${
+                        idx === data.length - 1 ? "border-b" : "border-b"
                       }`}
                     >
                       {cols.map((col, index) => (
                         <td
                           key={col.key}
-                          className={`text-left p-2 dark:text-gray-300 ${
+                          className={`text-left px-4 py-4 text-sm text-gray-700 dark:text-gray-300 sm:px-3 sm:py-2.5 sm:text-xs ${
                             index === 0 ? stickyClass : ""
                           } ${index === cols.length - 1 ? stickyEndClass : ""}`}
                           onClick={
@@ -97,7 +95,7 @@ function Table({
                               : undefined
                           }
                         >
-                          {col.render ? col.render(row, idx, data.length) : row[col.key] ?? ""}
+                          {getCellValue(col, row, idx)}
                         </td>
                       ))}
                     </tr>
@@ -106,7 +104,15 @@ function Table({
               </tbody>
             </table>
           </div>
+
         </div>
+          <TableCards
+            columns={cols}
+            data={data}
+            height={height}
+            onRowClick={onRowClick}
+            getCellValue={getCellValue}
+          />
 
         <Pagination
           currentPage={currentPage}
@@ -123,4 +129,3 @@ function Table({
 }
 
 export default Table;
-

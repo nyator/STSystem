@@ -1,8 +1,15 @@
 import { useState } from "react";
-import Button, { OptionButton } from "../ui/Button"; // Removed OptionButton as it wasn't used
-import { canCreateTicket } from "../../utils/AuthUtil";
+import Button, { OptionButton } from "../ui/Button";
+import { canCreateTicket, ROLES } from "../../utils/AuthUtil";
 import { useAuth } from "../../Hooks/useAuth";
-import { LuSparkles, LuPlus, LuMail } from "react-icons/lu";
+import {
+  LuPlus,
+  LuMail,
+  LuBuilding2,
+  LuUserRound,
+  LuTags,
+  LuCalendarClock,
+} from "react-icons/lu";
 
 import { DevTool } from "@hookform/devtools";
 import { useForm } from "react-hook-form";
@@ -12,16 +19,41 @@ import TicketModal from "../ticket/TicketModal";
 import useCreateTicket from "../../Hooks/Tickets/useCreateTicket";
 import toast from "react-hot-toast";
 
-import { getUsers } from "../../utils/AuthUtil";
+import { TICKET_CATEGORIES, formatLabel } from "../../utils/TicketUtil";
 
 function Banner() {
   const [openModal, setOpenModal] = useState(false);
   const [selectedPriority, setSelectedPriority] = useState("low");
+  const [selectedCategory, setSelectedCategory] = useState("general");
   const [isOpen, setIsOpen] = useState(null);
 
-  const { user, isAuthenticated, logout } = useAuth();
-  const loginUsers = getUsers();
+  const { user } = useAuth();
   const { createTicket } = useCreateTicket();
+  const bannerContent = {
+    [ROLES.ADMIN]: {
+      eyebrow: "Admin Overview",
+      title: "Support operations",
+      description:
+        "Triage new requests, monitor queue, and keep the support queue moving.",
+    },
+    [ROLES.ASSIGNEE]: {
+      eyebrow: "Assignee Workspace",
+      title: "Your ticket queue",
+      description:
+        "Focus on assigned work, update ticket progress, and resolve requests from your queue.",
+    },
+    [ROLES.CLIENT]: {
+      eyebrow: "Request Portal",
+      title: "Your support requests",
+      description:
+        "Create requests, follow status updates, and continue conversations with the support team.",
+    },
+  }[user?.role] || {
+    eyebrow: "STSYSTEM Overview",
+    title: "Welcome to ST-SYSTEM",
+    description:
+      "Manage tickets, track real-time progress, and streamline your support workflow.",
+  };
 
   const {
     register,
@@ -44,16 +76,28 @@ function Banner() {
       onClick: () => setSelectedPriority("high"),
     },
   ];
+  const categoryOptions = TICKET_CATEGORIES.map((category) => ({
+    label: formatLabel(category),
+    value: category,
+    onClick: () => setSelectedCategory(category),
+  }));
 
   const onSubmit = (data) => {
     // console.log({ ...data, priority: selectedPriority })
     createTicket(
-      { ...data, priority: selectedPriority, createdBy: user.id },
+      {
+        ...data,
+        priority: selectedPriority,
+        category: selectedCategory,
+        createdBy: user.id,
+        actor: user,
+      },
       {
         onSuccess: () => {
           toast.success("Tickets Created!");
           reset();
           setSelectedPriority("low");
+          setSelectedCategory("general");
           setOpenModal(false);
         },
         onError: () => {
@@ -64,54 +108,46 @@ function Banner() {
     );
   };
   return (
-    <div className="relative w-full overflow-hidden rounded-2xl bg-slate-900 p-4 md:p-6 shadow-slate-100 shadow-xl border border-white/5 mb-6">
-      {/* Dynamic Background Blurs */}
-      <div className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-blue-500/10 blur-3xl" />
-      <div className="absolute -bottom-10 right-20 h-40 w-40 rounded-full bg-purple-500/10 blur-3xl" />
-
-      <div className="relative flex flex-col md:flex-row md:items-start justify-between gap-6">
+    <div className="mb-5 w-full overflow-hidden rounded-lg border border-gray-200 bg-white p-4 shadow-sm shadow-gray-200/60 dark:border-gray-800 dark:bg-gray-900 dark:shadow-none md:p-5">
+      <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
         {/* Left Side: Content */}
         <div className="">
-          <div className="inline-flex items-center gap-2 rounded-md bg-blue-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-blue-400 border border-blue-500/20">
+          <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-blue-700 ring-1 ring-blue-100 dark:bg-blue-500/10 dark:text-blue-300 dark:ring-blue-500/20">
             {/* <LuSparkles size={12} className="animate-pulse" /> */}
-            <span>STSYSTEM Overview</span>
+            <span>{bannerContent.eyebrow}</span>
           </div>
 
           <div>
-            <h2 className="text-xl font-bold tracking-tight text-white">
-              Welcome to <span className="text-blue-400">ST-SYSTEM</span>
+            <h2 className="mt-2 text-xl font-semibold tracking-normal text-gray-950 dark:text-white">
+              {bannerContent.title}
             </h2>
-            <p className="text-sm text-slate-400 max-w-md leading-tight">
-              Manage tickets, track real-time progress, and streamline your
-              support workflow from one central hub.
+            <p className="max-w-xl text-sm leading-5 text-gray-500 dark:text-gray-400">
+              {bannerContent.description}
             </p>
           </div>
         </div>
 
-        {/* Right Side: Action Button */}
-        <div className="shrink-0">
-          {canCreateTicket(user) && (
-            <Button
-              variant="primary"
-              onClick={() => setOpenModal(true)}
-              className="group flex items-center gap-2 px-6 py-2.5 shadow-lg shadow-blue-500/20 transition-all hover:translate-y-[-1px] active:translate-y-[1px]"
-            >
-              <LuPlus
-                size={18}
-                className="transition-transform group-hover:rotate-90 duration-300"
-              />
-              <span className="font-bold text-[13px]">New Ticket</span>
-            </Button>
-          )}
-        </div>
       </div>
 
+      {canCreateTicket(user) && (
+        <button
+          type="button"
+          onClick={() => setOpenModal(true)}
+          className="fixed bottom-5 right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-blue-600 text-white shadow-lg shadow-blue-500/30 transition-transform active:scale-95 dark:bg-blue-500 md:hidden"
+          aria-label="New ticket"
+        >
+          <LuPlus size={20} />
+        </button>
+      )}
+
       <TicketModal
+        size="sm"
         isOpen={openModal}
         onClose={() => {
           setOpenModal(false);
           reset();
           setSelectedPriority("low");
+          setSelectedCategory("general");
         }}
         title="New Ticket"
         LAction="Cancel"
@@ -126,7 +162,7 @@ function Banner() {
         error={errors.title || errors.email || errors.description}
       >
         <DevTool control={control} /> {/* set up the dev tool */}
-        <form className="space-y-4">
+        <form className="space-y-2">
           <FormInput
             name="title"
             placeholder="Enter Ticket Title"
@@ -134,6 +170,32 @@ function Banner() {
             formfields={{ required: "Title is required" }}
             error={errors.title}
           />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <FormInput
+              name="customerName"
+              placeholder="Customer name"
+              icon={
+                <LuUserRound
+                  className="absolute left-3 top-3 text-gray-700 dark:text-gray-400"
+                  size={15}
+                />
+              }
+              register={register}
+              formfields={{}}
+            />
+            <FormInput
+              name="company"
+              placeholder="Company"
+              icon={
+                <LuBuilding2
+                  className="absolute left-3 top-3 text-gray-700 dark:text-gray-400"
+                  size={15}
+                />
+              }
+              register={register}
+              formfields={{}}
+            />
+          </div>
           <FormInput
             name="email"
             placeholder="Enter customer email"
@@ -165,14 +227,43 @@ function Banner() {
               title="Priority"
               options={priorityOptions}
               selected={selectedPriority}
-              isOpen={isOpen}
-              setIsOpen={setIsOpen}
+              isOpen={isOpen === "priority"}
+              setIsOpen={(open) => setIsOpen(open ? "priority" : null)}
+            />
+            <OptionButton
+              title="Category"
+              options={categoryOptions}
+              selected={selectedCategory}
+              isOpen={isOpen === "category"}
+              setIsOpen={(open) => setIsOpen(open ? "category" : null)}
             />
             {/* <Button
                         variant='outline'
                          >
                             Assign
                         </Button> */}
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            {/* <FormInput
+              name="tags"
+              placeholder="Tags: bug, mobile"
+              icon={<LuTags className="absolute left-3 top-3 text-gray-700 dark:text-gray-400" size={15} />}
+              register={register}
+              formfields={{}}
+            /> */}
+            <FormInput
+              name="dueAt"
+              type="datetime-local"
+              placeholder="Due date"
+              icon={
+                <LuCalendarClock
+                  className="absolute left-3 top-3 text-gray-700 dark:text-gray-400"
+                  size={15}
+                />
+              }
+              register={register}
+              formfields={{}}
+            />
           </div>
         </form>
       </TicketModal>

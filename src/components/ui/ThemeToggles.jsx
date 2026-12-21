@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { ThemeContext } from "../../context/themeContext.jsx";
+import { ThemeContext } from "../../context/themeContextObject";
 import { LuSunMedium, LuMoon } from "react-icons/lu";
 
 function ThemeToggle() {
@@ -24,8 +24,8 @@ function ThemeToggle() {
 function ThemeToggle2() {
     const { theme, toggleTheme } = useContext(ThemeContext);
     return (
-        <button type="button" onClick={toggleTheme} aria-label="Toggle dark mode" className=" hover:bg-gray-100 dark:hover:bg-gray-700 p-2 rounded-full hover:animate-wiggle">
-            {theme === 'dark' ? <LuSunMedium size={18} color="#fbc32b" /> : <LuMoon size={18} color="#007FFF" />}
+        <button type="button" onClick={toggleTheme} aria-label={theme === 'dark' ? "Switch to light mode" : "Switch to dark mode"} className="flex h-9 w-9 items-center justify-center rounded-full transition-[transform,background-color] duration-200 hover:rotate-12 hover:bg-gray-100 active:scale-90 dark:hover:bg-gray-800">
+            {theme === 'dark' ? <LuSunMedium size={18} aria-hidden="true" className="text-amber-400" /> : <LuMoon size={18} aria-hidden="true" className="text-blue-600" />}
         </button>
     );
 }
